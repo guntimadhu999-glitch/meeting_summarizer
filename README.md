@@ -1,174 +1,76 @@
-<div align="center">
-
 # MeetMind 🎙️
+### Turn meeting chaos into clear action
 
-### *Turn meeting chaos into clear action*
-
-![Flutter](https://img.shields.io/badge/Flutter-3.41.9-02569B?style=for-the-badge&logo=flutter&logoColor=white)
-![Dart](https://img.shields.io/badge/Dart-3.11.5-0175C2?style=for-the-badge&logo=dart&logoColor=white)
-![Gemini AI](https://img.shields.io/badge/Gemini-1.5%20Flash-4285F4?style=for-the-badge&logo=google&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-FFD700?style=for-the-badge)
-
-</div>
-
----
+![Flutter](https://img.shields.io/badge/Flutter-3.41.9-blue?logo=flutter)
+![Dart](https://img.shields.io/badge/Dart-3.11.5-blue?logo=dart)
+![Gemini AI](https://img.shields.io/badge/Gemini-1.5%20Flash-orange?logo=google)
+![License](https://img.shields.io/badge/License-MIT-green)
 
 ## ✨ About
-
-**MeetMind** is an AI-powered meeting summarizer built with Flutter and Google Gemini 1.5 Flash. Paste any meeting transcript and get an instant structured summary — bullet-point highlights, action items with owners and deadlines, and key decisions — all saved locally so your team never loses track of what was agreed.
-
----
-
-## 💡 Use Cases
-
-- 👨‍🎓 **Students** — Summarize lecture recordings and study group sessions into clear notes
-- 👥 **Teams** — Extract action items and decisions from long standup or sprint planning transcripts
-- 🚀 **Founders** — Distill investor calls and client meetings into actionable next steps
-- 🏢 **Agencies** — Keep client meeting records organized with auto-extracted deliverables and deadlines
-
----
+MeetMind is an AI-powered Flutter app that transforms messy meeting transcripts into clean summaries, action items with owners and deadlines, and key decisions — in seconds.
 
 ## 📱 Screenshots
-
 > Screenshots coming soon
 
----
+## 💡 Use Cases
+- 👨‍💼 **Team leads** — share clean meeting summaries instantly
+- 🎓 **Students** — summarize group project discussions
+- 🚀 **Founders** — track client meeting action items
+- 💼 **Agencies** — extract tasks from client calls
 
 ## 🚀 Features
-
-- 🎙️ **Transcript Input** — Paste any meeting transcript, interview notes, or call recording text
-- 🤖 **AI Summarization** — Gemini 1.5 Flash extracts structured insights in seconds
-- 📝 **3–5 Bullet Summary** — Concise meeting highlights, automatically generated
-- ✅ **Action Items** — Each action item includes the task, owner, and deadline
-- 🏛️ **Key Decisions** — Important decisions extracted and listed separately
-- 📅 **Auto-Fill Title & Date** — Leave them blank and the AI fills them in from the transcript
-- ✏️ **Edit Meetings** — Update any saved meeting via the edit icon on the card
-- 🗑️ **Delete with Confirmation** — Confirmation dialog before permanently removing a meeting
-- 💾 **Local History** — All meetings saved with Hive — works fully offline
-- 📤 **Share Summary** — Export the full formatted summary via `share_plus`
-- 🎬 **Smooth Animations** — Slide transitions and staggered card animations throughout
-- 🎞️ **Onboarding Flow** — Guided intro slides on first launch
-- ✨ **Splash Screen** — Navy & Gold branded launch experience
-- ⚙️ **Settings Screen** — Clear all data option with confirmation
-
----
+- 📝 Paste any meeting transcript
+- 🤖 AI extracts 3–5 bullet summary
+- ✅ Action items with task, owner, and deadline
+- 🎯 Key decisions made in the meeting
+- 💾 Save all meetings locally with Hive
+- ✏️ Edit and 🗑️ delete meetings with confirmation
+- 📤 Share full summary as formatted text
+- 🎨 Navy & Gold premium UI with smooth animations
+- 🌟 Onboarding slides (first launch)
+- ↩️ Undo delete with 7-second toast
 
 ## 🤖 AI Output Format
-
-MeetMind sends your transcript to Gemini and receives a structured JSON response:
-
 ```json
 {
-  "title": "Q3 Product Planning Meeting",
-  "date": "Jun 16, 2026",
-  "summary": [
-    "Team aligned on launching the mobile app by end of Q3",
-    "Budget approved for additional design resources",
-    "Customer feedback from pilot users reviewed and prioritized"
-  ],
+  "summary": ["point 1", "point 2", "point 3"],
   "action_items": [
-    {
-      "task": "Finalize onboarding flow wireframes",
-      "owner": "Sarah",
-      "deadline": "Jun 20"
-    },
-    {
-      "task": "Set up beta testing group",
-      "owner": "Ravi",
-      "deadline": "Jun 25"
-    }
+    {"task": "task", "owner": "person", "deadline": "date"}
   ],
-  "key_decisions": [
-    "Ship MVP without dark mode — add in v1.1",
-    "Use Firebase for auth instead of custom backend"
-  ]
+  "key_decisions": ["decision 1", "decision 2"]
 }
 ```
 
----
-
 ## 🛠️ Tech Stack
-
-| Technology | Version / Package |
+| Technology | Purpose |
 |---|---|
-| **Flutter** | 3.41.9 |
-| **Dart** | 3.11.5 |
-| **AI Model** | Google Gemini 1.5 Flash |
-| **Local Storage** | `hive` + `hive_flutter` |
-| **Share** | `share_plus` |
-| **Fonts** | `google_fonts` — Poppins |
-| **Networking** | `http` |
-| **Date Formatting** | `intl` |
-
----
+| Flutter 3.41.9 | UI framework |
+| Gemini 1.5 Flash | AI analysis |
+| Hive | Local storage |
+| share_plus | Export/share |
+| google_fonts (Poppins) | Typography |
 
 ## ⚙️ Getting Started
-
-### Prerequisites
-- Flutter SDK 3.41+ installed
-- A [Google AI Studio](https://aistudio.google.com) API key for Gemini
-
-### Installation
-
 ```bash
-# 1. Clone the repository
-git clone https://github.com/your-username/meeting_summarizer.git
+git clone https://github.com/guntimadhu999-glitch/meeting_summarizer.git
 cd meeting_summarizer
-
-# 2. Install dependencies
 flutter pub get
-
-# 3. Add your Gemini API key
-#    Open lib/services/gemini_service.dart and replace the key:
-#    const _apiKey = 'YOUR_GEMINI_API_KEY';
-
-# 4. Run the app
+```
+Add your Gemini API key in `lib/services/gemini_service.dart`
+```bash
 flutter run
 ```
 
-> **Supported targets:** Android, iOS, Web, Windows, macOS, Linux
-
----
-
 ## 📖 How to Use
-
-1. **Launch** the app and complete the one-time onboarding
-2. **Tap +** on the Home screen to summarize a new meeting
-3. **Paste your transcript** into the input area
-4. **Add a title and date** — or leave them blank and let the AI fill them in automatically
-5. **Tap "Summarize with AI"** — Gemini processes your transcript in seconds
-6. **View your results:**
-   - 3–5 bullet-point meeting summary
-   - Action items with task, owner, and deadline
-   - Key decisions made during the meeting
-7. **Share the summary** via any app using the 📤 button
-8. **Meeting saved automatically** — browse all meetings on the Home screen
-9. **Edit** any meeting with ✏️ or **delete** with 🗑️ (confirmation required)
-
----
+1. Tap **+** to add a new meeting
+2. Enter title and date (optional — auto-fills)
+3. Paste your meeting transcript
+4. Tap **Analyze with AI** 🎙️
+5. View summary, action items, and key decisions
+6. Share or save for later
 
 ## 🤝 Contributing
-
-Contributions are welcome! Feel free to open issues or submit pull requests.
-
-1. Fork the repository
-2. Create your feature branch: `git checkout -b feature/amazing-feature`
-3. Commit your changes: `git commit -m 'Add amazing feature'`
-4. Push to the branch: `git push origin feature/amazing-feature`
-5. Open a Pull Request
-
----
+Contributions are welcome!
 
 ## 📄 License
-
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
-
----
-
-<div align="center">
-
-Built with ❤️ using Flutter & Google Gemini AI
-
-*MeetMind v1.0.0 — AI Meeting Summarizer*
-
-</div>
+MIT License
