@@ -42,7 +42,7 @@ Screenshots coming soon
 | google_fonts Poppins | Typography |
 
 ## Getting Started
-git clone https://github.com/guntimadhu999-glitch/meeting_summarizer.git
+git clone https://github.com/guntimadhu/meeting_summarizer.git
 cd meeting_summarizer
 flutter pub get
 
